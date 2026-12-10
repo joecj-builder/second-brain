@@ -139,7 +139,7 @@ unless the user says otherwise:
 |---|---|---|
 | `SECOND_BRAIN_VAULT` | (required) | Absolute vault path |
 | `SECOND_BRAIN_TIMEZONE` | output of `readlink /etc/localtime` (the part after `zoneinfo/`) | Used for dates in journals and rollups |
-| `SECOND_BRAIN_AUTODOC` | `true` | Run `/second-brain:document --auto` when a session ends. Costs one extra headless run per qualifying session |
+| `SECOND_BRAIN_AUTODOC` | `true` | Run `/second-brain:document --auto` when a session ends and before it is compacted. Costs one extra headless run each time |
 | `SECOND_BRAIN_AUTODOC_MIN_PROMPTS` | `3` | Skip sessions shorter than this |
 | `SECOND_BRAIN_SLACK_USER_ID` | filled in step 7 | The user's Slack member ID, for the nightly journal |
 | `SECOND_BRAIN_SLACK_DM` | empty | Slack channel or member ID that `/dream --notify` DMs the weekly report to |
