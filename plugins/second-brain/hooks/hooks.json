@@ -30,6 +30,13 @@
         ]
       }
     ],
+    "PreCompact": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/auto-document.sh\" --precompact" }
+        ]
+      }
+    ],
     "SessionEnd": [
       {
         "hooks": [

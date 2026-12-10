@@ -10,7 +10,7 @@ description: >
   plan applies; vault Journal entry is opt-in for decision/pivot
   sessions only. Durable facts surfaced this session (people, topics,
   data semantics, preferences) are persisted into the vault graph (the
-  memory store). With --auto (run by the SessionEnd hook), writes a
+  memory store). With --auto (run by the SessionEnd and PreCompact hooks), writes a
   handoff into the vault's Sessions/ folder without asking anything.
 allowed-tools: Bash, Read, Edit, Write, Glob, Grep
 ---
@@ -35,9 +35,10 @@ or `SECOND_BRAIN_VAULT` in `~/.claude/second-brain/config.env`. Call it
 
 - **Interactive (default):** walk steps 1–4 below.
 - **`--auto --session <id>`:** run by the SessionEnd hook in a headless
-  session that resumed the one that just closed. Follow **Auto mode** at the
-  end instead of steps 1–3. `<id>` is the session ID; use it verbatim, never
-  one inferred from paths.
+  session that resumed the one that just closed, or by the PreCompact hook in
+  a headless fork of a session that is about to be compacted (the session
+  itself goes on). Follow **Auto mode** at the end instead of steps 1–3.
+  `<id>` is the session ID; use it verbatim, never one inferred from paths.
 
 ## Workflow
 
@@ -170,8 +171,8 @@ and use the same six sections. No surrounding context needed.
 
 ## Auto mode (`--auto`)
 
-Nobody is watching this run, and the session it documents has already
-closed. So:
+Nobody is watching this run. The session it documents has either closed or
+is being compacted (it goes on, with only a summary of what came before). So:
 
 - **Ask nothing.** No confirmations, no offers. Anything you would have
   asked becomes a `**Question for the user:**` line in the handoff.
@@ -187,7 +188,9 @@ Steps:
    fresh-file format above. Add `**Session**: <id>` and
    `**Working dir**: <cwd>` under the H1. If an active plan file matches the
    session (step 1 signals), link it under **Memory pointers** instead of
-   editing it. If a file for the same slug and date exists, update it.
+   editing it. If a file for the same slug and date exists, update it. A
+   session that runs on after a compaction can get a later handoff under the
+   same slug: update that file rather than starting a second one.
 2. **Durable facts** → step 4, exactly as in interactive mode.
 3. **Journal pointer** → append one line to `<vault>/Journal/YYYY-MM-DD.md`
    under `## Sessions` (create the heading if missing):

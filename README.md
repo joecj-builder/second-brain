@@ -112,7 +112,10 @@ update on their own.
   and persists durable facts into the vault graph.
 - **Auto-document**: when a session with at least 3 prompts ends, a
   SessionEnd hook starts a detached headless run that resumes it and runs
-  `/second-brain:document --auto`. That writes `Sessions/YYYY-MM-DD <slug>.md`
+  `/second-brain:document --auto`. A PreCompact hook does the same just before
+  a session is compacted, on a fork of the session so the live one is
+  untouched, so nothing is lost to the compaction summary. Prompts are counted
+  from the last handoff or compaction, so the same work isn't documented twice. That writes `Sessions/YYYY-MM-DD <slug>.md`
   in the vault and commits it. The log is `~/.claude/second-brain/auto-document.log`.
   Each qualifying session costs one extra headless run; turn it off with
   `SECOND_BRAIN_AUTODOC=false` in the config.
